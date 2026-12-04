@@ -975,6 +975,34 @@ namespace thermal {
 		},
 	};
 
+	std::vector<struct target_therm_cfg>  ukee_specific = {
+		{
+			TemperatureType::BCL_CURRENT,
+			{ "pm8350b-ibat-lvl0" },
+			"ibat",
+			{
+			[SEVERE] = 6000,
+			[SHUTDOWN] = 7500,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::SKIN,
+			{ "quiet_therm" },
+			"skin",
+			{
+			[LIGHT] = 40000,
+			[MODERATE] = 44000,
+			[SEVERE] = 48000,
+			[CRITICAL] = 51500,
+			[EMERGENCY] = 55000,
+			[SHUTDOWN] = 65000,
+			},
+			true,
+		},
+	};
+
 	std::vector<std::string> cpu_sensors_kalama =
 	{
 		"cpu-0-0",
@@ -4760,7 +4788,7 @@ namespace thermal {
 		{530, waipio_specific}, // cape
 		{531, waipio_specific}, // cape
 		{540, waipio_specific}, // cape
-		{591, waipio_specific}, //ukee
+		{591, ukee_specific}, //ukee
 		{519, kalama_specific}, //Kalama
 		{536, kalama_specific}, //Kalamap
 		{600, kalama_specific}, //Kalama_sg
